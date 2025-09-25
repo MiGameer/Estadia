@@ -30,8 +30,7 @@
             <a href="http://127.0.0.1:8000/condiciones_inscripcion"> Condiciones De Inscripcion</a>
             <a href="http://127.0.0.1:8000/semblanza"> Semblanza</a>
             <a href="http://127.0.0.1:8000/galeria_eventos"> Galeria De Eventos</a>
-            <a href="http://127.0.0.1:8000/login"> Inicio De Sesion</a>  
-  
+            
         </nav>
  
         <main class="contenedor">

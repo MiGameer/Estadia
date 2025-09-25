@@ -11,7 +11,10 @@
     <header class="header">
 
         <h1> Esc. Primaria Prof. Rubén Alanís González T.V </h1>
-        <img src="/assets/PRAGG.png" class="logo">
+        <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
+        <map name="logo"> 
+        <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/login">
+        </map>
         
     </header>
 
@@ -33,9 +36,7 @@
 
     <a href="http://127.0.0.1:8000/galeria_eventos"> Galeria De Eventos</a>  
 
-    <a href="http://127.0.0.1:8000/login"> Iniciar Sesion </a> 
 
-        
     </nav>
 
     <main class="main">

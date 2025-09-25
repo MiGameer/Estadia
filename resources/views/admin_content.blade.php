@@ -63,6 +63,7 @@
                 trabajo en equipo, preparando a nuestros estudiantes no solo para el futuro académico, sino también para convertirse en ciudadanos 
                 comprometidos y respetuosos.' 
             }}
+            
     </textarea>
         <button type="submit" class="admin-btn save-btn">Guardar Cambios</button>
     </form>
