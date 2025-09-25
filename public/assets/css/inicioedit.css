@@ -1,16 +1,15 @@
 .contenedor {
-    background-color: white;
     text-align: center;
     border-radius: 15px;
     padding-right: 30px;
     padding-left: 30px;
 }
+
 .bienvenida {
     width: 100%;  /* Asegura que las secciones ocupen todo el ancho disponible */
     text-align: center;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-weight: bold;
-    color: transparent;
     background: black;
     background-clip: text;
     flex: 1;

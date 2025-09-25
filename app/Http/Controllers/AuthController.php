@@ -51,6 +51,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         // Redirigir a la página principal
-        return redirect('/admin_content');
+        return redirect('/home');
     }
 }

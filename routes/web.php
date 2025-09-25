@@ -45,26 +45,45 @@ Route::get('/galeria_eventos', function () {
     return view('galeria_eventos');
 });
 
-// Rutas protegidas para inicio de sesion
-Route::middleware(['auth'])->group(function(){
-    Route::get('/admin/content', function() {
-        return view('admin/content');
-    });
-    //ADMIN
-// Mostrar el formulario de creación
-Route::get('/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
+Route::get('/anuncios', function () {
+    return view('anuncios');
+});
 
-// Guardar al Admin
-Route::post('/crear_admin', [CrearAdminController::class, 'store'])->name('crear.admin.store');
 
-}); 
+// Autenticación
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+
+
+//-------------------------------------------------------------------------------------------
 
 // Rutas públicas
 Route::get('/', [indexController::class, 'index'])->name('home');
 Route::get('/index', [indexController::class, 'index']);
 
+//-------------------------------------------------------------------------------------------
 
+
+// Rutas protegidas para inicio de sesion
+Route::middleware(['auth'])->group(function(){
+    Route::get('/admin_content', function() {
+        return view('admin_content');
+    });
+    
+    
+   //ADMIN
+    // Mostrar el formulario de creación
+    Route::get('/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
+
+    // Guardar al Admin
+    Route::post('/crear_admin', [CrearAdminController::class, 'store'])->name('crear.admin.store');
+
+
+}); 
+
+ 
 
 //-------------------------------------------------------------------------------------------
 
@@ -82,29 +101,23 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Rutas de administración
 Route::prefix('admin_content')->middleware('auth:admin')->group(function () {
     
-// Nombres de rutas deben ser descriptivos y únicos
-Route::get('/content', [AdminContentController::class, 'showAdminContent'])->name('admin.content');
-Route::post('/content/update', [AdminContentController::class, 'updateContent'])->name('admin.content.update');
-Route::post('/content/element/add', [AdminContentController::class, 'addElement'])->name('admin.element.add');
+    // Nombres de rutas deben ser descriptivos y únicos
+    Route::get('/content', [AdminContentController::class, 'showAdminContent'])->name('admin.content');
+    Route::post('/content/update', [AdminContentController::class, 'updateContent'])->name('admin.content.update');
+    Route::post('/content/element/add', [AdminContentController::class, 'addElement'])->name('admin.element.add');
 
-// El parámetro debe llamarse igual que en el método del controlador
-Route::delete('/content/element/delete/{admi_content}', [AdminContentController::class, 'deleteElement'])->name('admin.element.delete');
+    // El parámetro debe llamarse igual que en el método del controlador
+    Route::delete('/content/element/delete/{admi_content}', [AdminContentController::class, 'deleteElement'])->name('admin.element.delete');
 
-// Rutas de administración
-Route::middleware(['auth:admin'])->prefix('admin')->group(function() {
-Route::get('/content', [AdminContentController::class, 'showAdminContent'])
-->name('admin_content');
-         
-Route::post('/content/update', [AdminContentController::class, 'updateContent'])
-->name('admin.content.update');
+    // Rutas de administración
+    Route::middleware(['auth:admin'])->prefix('admin')->group(function() {
+    Route::get('/content', [AdminContentController::class, 'showAdminContent'])
+    ->name('admin_content');
+            
+    Route::post('/content/update', [AdminContentController::class, 'updateContent'])
+    ->name('admin.content.update');
 
-});
-
-// Autenticación
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
+    });
 
 });
 
