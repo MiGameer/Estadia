@@ -1,0 +1,285 @@
+/* COLOR DEL CUERPO */ 
+body {
+
+    background-color: bisque;
+  
+ }
+ 
+/* DISEÑO DEL ENCABEZADO  */ 
+.header{
+    background-image: url('/assets/FONDO.jpeg');
+    background-size: cover;
+    background-position: center;
+    text-align: left;
+    border-radius: 15px;
+    padding: 10px;
+
+}
+
+.logo{
+
+   width: 180px;
+    
+}
+
+.logosep{
+
+    width: 250px;
+
+}
+
+
+/* DISEÑO DEL TITULO PRINCIPAL */ 
+h1{
+
+    text-align: center;
+    font-family: Arial;
+    color: white;
+    font-size: 50px; 
+    text-shadow: black 3px 3px 4px;
+
+}
+
+/* DISEÑO DE LOS TITULOS SECUNDARIOS  */
+
+h2{
+
+    font-family: Arial;
+    color: black;
+    text-align: center;
+    font-size: 35px;     
+}
+
+h3{
+    font-family: Arial;
+    text-align: center;
+    color: white;
+    font-size: 25px; 
+}
+
+/* DISEÑO DE MI BARRA DE NAVEGACION */ 
+.nav_bar {
+
+    background: linear-gradient(rgb(94, 5, 5),rgba(94, 5, 5, 0.615));
+    display: flex;
+    transition: all 0.3s ease;
+    border-radius: 17px;
+    padding: 5px 20px;
+    
+}
+
+.nav_bar a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(5px);
+    box-shadow:  5px 15px  rgba(94, 5, 5, 0.615);
+    border-radius: 15px;
+    
+    
+}
+
+/* DISEÑO DEL TEXTO DE MI BARRA DE NAVEGACION */ 
+a {
+    font-family: Arial;
+    text-decoration: none;
+    color: white;
+    padding: 11.8px;
+    font-size: 28px;
+
+}
+
+/* DISEÑO DEL TEXTO INFORMATIVO */
+p{
+    font-family: Arial;
+    text-align: justify;
+    color: black;
+    line-height: 2.0;
+    font-size: 20px;
+    padding-right: 50px;
+    padding-left: 50px;
+}
+
+.main{
+
+    background-color: white;
+    text-align: center;
+    border-radius: 15px;
+    padding-right: 30px;
+    padding-left: 30px;
+
+}
+
+/* DISEÑO DEL FOOTER */
+
+.footer{
+        background: linear-gradient(rgba(94, 5, 5, 0.615),rgb(94, 5, 5));   
+        text-align: center;
+        border-radius: 10px;
+}
+
+
+/* DISEÑO DE LOS ICONOS */
+.fa, .tel{
+    width: 40px;
+    padding-right: 5PX;
+    padding-top: 5PX; 
+    
+
+}
+
+.down{
+    width: 80px;
+}
+.correo{
+    width: 50px;
+}
+
+.img{
+
+    width: 40%;
+    border-radius: 15px;
+
+}
+
+.img_g{
+
+    border-radius: 15px;
+    width: 19.70%;
+}
+
+.img_g1{
+
+    align-items: center;
+    border-radius: 15px;
+    width: 19%;
+
+}
+
+.img_g2{
+
+    border-radius: 15px;
+    width: 50%;
+}
+
+.img_g3{
+
+    border-radius: 15px;
+    width: 30%;
+}
+
+.img_galeria :hover{
+    
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(5px);
+    box-shadow:  5px 15px  rgba(94, 5, 5, 0.615);
+    border-radius: 15px;
+
+}
+
+.admin-btn logout-btn{
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+@media screen and (max-width: 480px) {
+
+    h1 {
+        
+       font-size: 5vw;  
+
+        }
+
+    h2 {
+    
+        font-size: 6vw;
+        text-align: center;
+        padding-bottom: 2vw;
+     
+     }    
+    
+    .logo {
+       
+        width: 15vw;               
+        }   
+
+    .logosep {
+        
+        width: 30vw;
+           
+        }
+
+    a{
+
+        text-align: center;
+        font-size: 2vw; 
+        padding: 7.3px;
+    }
+
+    p {
+
+            font-size: 3.5vw;  
+        
+        }
+
+    .main {
+   
+        padding: 0px;
+    
+         }
+
+    .fa,.tel{
+   
+        width: 25px;
+       
+        }
+
+        .down{
+
+            width: 35px;
+            
+        }
+
+    .correo {
+   
+        width: 35px;
+       
+        }
+
+        
+    h3 {
+   
+        text-align: center;
+        font-size: 15px;
+    
+    }
+
+    .ubi {
+   
+        width: 100%;
+        height: 450px;
+
+        }
+
+    .calendario {
+   
+        width: 95%;
+    
+     }
+
+     .img{
+
+        width: 50%;
+        border-radius: 10px;
+    
+    }
+
+    .img_g{
+
+        width: 90%;
+    }
+
+    .img_g1, .img_g2, .img_g3{
+
+        width: 90%;
+        
+    }
+                    
+}
