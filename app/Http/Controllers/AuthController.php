@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         // Autenticar admin
         if (Auth::guard('admin')->attempt(['email' => $request->email, 'password' => $request->password])) {
-            return redirect()->route('admin.content'); // Nueva ruta para el panel de admin
+            return redirect()->route('indexed'); // Nueva ruta para el panel de admin
         }
         
         return redirect()->route('login')->with('error', 'Contraseña incorrecta.');

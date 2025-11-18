@@ -35,13 +35,14 @@
 
     <nav class="nav_bar">
 
-        <a href="http://127.0.0.1:8000/index">Inicio</a>
-        <a href="http://127.0.0.1:8000/calendario"> Calendario</a>
-        <a href="http://127.0.0.1:8000/reglamento"> Reglamento Escolar</a>
-        <a href="http://127.0.0.1:8000/condiciones_inscripcion"> Condiciones De Inscripcion</a>
-        <a href="http://127.0.0.1:8000/semblanza"> Semblanza</a>
-        <a href="http://127.0.0.1:8000/galeria_eventos"> Galeria De Eventos</a>  
-        <a href="http://127.0.0.1:8000/crear_aexto_enriquecidodmin">Crear Administrador</a>
+        <a href="">Inicio</a>
+        <a href=""> Calendario</a>
+        <a href=""> Reglamento Escolar</a>
+        <a href=""> Condiciones De Inscripcion</a>
+        <a href=""> Semblanza</a>
+        <a href=""> Galeria De Eventos</a>  
+        <a href="//127.0.0.1:8000/anuncios-ed"> Anucios</a>
+        <a href=""> Crear Administrador</a>
 
     </nav>
 
@@ -50,8 +51,7 @@
     <form action="{{ route('admin.content.update') }}" method="POST">
     @csrf
         <textarea name="main_content" class="texto_enriquecido" style="width: 100%; min-height: 300px;">
-            {{ Storage::disk('public')->exists('content/main.html') ? Storage::disk('public')->get('content/main.html') :             
-            'Bienvenidos a la Escuela Primaria Rubén Alanís González, un lugar donde la educación y el desarrollo integral de nuestros  estudiantes son nuestra prioridad. 
+            Bienvenidos a la Escuela Primaria Rubén Alanís González, un lugar donde la educación y el desarrollo integral de nuestros  estudiantes son nuestra prioridad. 
                 Desde nuestra fundación, nos hemos comprometido a ofrecer un entorno educativo 
                 que fomente la curiosidad, la creatividad y el respeto.
                 En nuestra escuela, creemos que cada niño es único y tiene un potencial infinito. Por eso, nuestro equipo de docentes 
@@ -60,8 +60,7 @@
                 Valoramos la colaboración entre padres, maestros y estudiantes, ya que consideramos que el apoyo familiar es fundamental 
                 para el éxito académico y emocional de nuestros alumnos. Además, promovemos valores como la solidaridad, la responsabilidad y el 
                 trabajo en equipo, preparando a nuestros estudiantes no solo para el futuro académico, sino también para convertirse en ciudadanos 
-                comprometidos y respetuosos.' 
-                }}
+                comprometidos y respetuosos.
         </textarea>
         <button type="submit" class="admin-btn save-btn">Guardar Cambios</button>
     </form>
@@ -81,21 +80,7 @@
     </div>
     @endif
             
-</main>
+    </main>
 
-    <footer class="footer">
-        <h3>CONTACTOS</h3>
-        <div class="contact-links">
-            <a href="https://www.facebook.com/ruben.alanisgonzalez.3" target="_blank">
-                <img src="{{ asset('assets/facebook.png') }}" alt="Facebook" class="fa"> Facebook Oficial
-            </a>
-            <a href="tel:+8132280759" target="_blank">
-                <img src="{{ asset('assets/telefono.png') }}" alt="Teléfono" class="tel"> Teléfono
-            </a>
-            <a href="mailto:rubenalanisgzz@hotmail.com" target="_blank">
-                <img src="{{ asset('assets/correo.png') }}" alt="Correo" class="correo"> Correo Electrónico
-            </a>
-        </div>
-    </footer>
-</body>
+</body> 
 </html>

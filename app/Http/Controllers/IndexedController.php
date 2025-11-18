@@ -6,16 +6,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 
-class AdminContentController extends Controller
+class IndexedController extends Controller
 {
    // Mostrar el formulario de edición
-   public function showAdminContent()
+   public function indexed ()
    {
        $content = [
            'main_content' => $this->getMainContent()
        ];
        
-       return view('admin_content', $content);
+       return view('indexed', $content);
    }
 
     // Actualizar el contenido
@@ -36,7 +36,7 @@ class AdminContentController extends Controller
             );
 
             return redirect()
-                ->route('admin_content')
+                ->route('indexed')
                 ->with('success', 'Contenido actualizado correctamente.');
                 
         } catch (\Exception $e) {
