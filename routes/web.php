@@ -10,6 +10,7 @@ use App\Http\Controllers\CondicionesInscripcionedController;
 use App\Http\Controllers\ReglamentoController;
 use App\Http\Controllers\ReglamentoedController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CrearAdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +45,14 @@ Route::get('/galeria_eventos', function () {
 });
 
 Route::get('/anuncios', [AnunciosController::class,'mostrarPaginaAnuncios'])->name('anuncios');
+
+//ADMIN
+    // Mostrar el formulario de creación
+    Route::get('/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
+
+    // Guardar al Admin
+    Route::post('/crear_admin', [CrearAdminController::class, 'save'])->name('crear.admin.save');
+
 
 //RUTA DEL LOGIN
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

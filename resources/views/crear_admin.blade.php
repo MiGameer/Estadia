@@ -44,7 +44,7 @@
                 @endif
 
                 <!-- Formulario de creación de administrador -->
-                <form id="crearAdminForm" action="{{ route('crear.admin.store') }}" method="POST"> <!-- Es uno de los metodos de HTTP mas utilizados para enviar datos a un servidor con el fin de crear o actualizar un recurso -->
+                <form id="crearAdminForm" action="{{ route('crear.admin.save') }}" method="POST"> <!-- Es uno de los metodos de HTTP mas utilizados para enviar datos a un servidor con el fin de crear o actualizar un recurso -->
 
                     @csrf <!-- Directiva de Laravel que genera un token CSRF para protección contra ataques -->
 
