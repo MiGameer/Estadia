@@ -2,55 +2,57 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
-    // Método para mostrar el formulario de login
+   // Funcion para mostarar la vista del controlador
     public function showLoginForm()
     {
-        return view('login'); // Vista del formulario de login
+        return view("login");
     }
 
-    public function login(Request $request)
+    //funcion para la logica del inicio de sesion
+      public function login(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
+        //validacion de los datos
+        $validate=$request->validate([
+            'email' => 'required|string',
             'password' => 'required|string',
         ]);
 
-        $userExists = User::where('email', $request->email)->exists();
-        $adminExists = Admin::where('email', $request->email)->exists();
+        //recuperar las credenciales
+        $sesion = [
+            'email' =>$request->get('email'),
+            'password' =>$request->get('password'),
+        ];
 
-        if (!$userExists && !$adminExists) {
-            return redirect()->route('login')->with('error', 'El Correo no está registrado.');
-        }
-
-        // Autenticar admin
-        if (Auth::guard('admin')->attempt(['email' => $request->email, 'password' => $request->password])) {
-            return redirect()->route('indexed'); // Nueva ruta para el panel de admin
-        }
+        Log::alert("Validaciones correctas: " . json_encode($validate));
+        Log::alert("Las credenciales son: " . json_encode($sesion));
         
-        return redirect()->route('login')->with('error', 'Contraseña incorrecta.');
-    }
 
-    // Método para cerrar sesión
-    public function logout(Request $request)
-    {
+        Log::info('Intento de login por el usuario: ' . Auth::attempt($sesion)? 'exito': 'fallido' );
 
-        // Cerrar sesión del admin (si está autenticado)
-        if (Auth::guard('admin')->check()) {
-            Auth::guard('admin')->logout();
-        }
+        //revisar las credenciales
+            if(Auth::attempt($sesion)){
+                Log::alert("entra al if");
+                //generar una sesion
+                $request->session()->regenerate();
+                //redirigimos al usuraio a la ruta que queria acceder
+                return redirect()->intended('/p/indexed');
+                Log::alert("pasa por aqui");
+            }
 
-        // Invalidar la sesión y regenerar el token
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        Log::alert("sale del if");
 
-        // Redirigir a la página principal
-        return redirect('/home');
+        //si las credenciales no corresponden
+        return back()->withErrors([
+            "email" => "El Email o La Contraseña No Son Correctos."
+        ])->onlyInput('email');
+        
     }
 }
+
+  // Log::alert("Validaciones correctas: " . json_encode($));

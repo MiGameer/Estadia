@@ -1,0 +1,72 @@
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: bisque;
+    }
+.login-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+}
+
+.login-container h2 {
+           
+    color: black;
+    font-size: 30px;
+    text-align: center;
+
+}
+
+.login-container label {
+            display: block;
+            margin-bottom: 5px;
+        
+}
+
+.login-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+}
+
+
+/* Diseño del boton de Guardado*/
+.botondeiniciosesion {
+            background: grey;
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 0 grey;
+            min-width: 300px;
+            width: 100%
+
+        }
+
+.botondeiniciosesion:hover {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #3e8e41;
+            background: #45a049;
+        }
+
+.botondeiniciosesion:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0 #3e8e41;
+            background: #3e8e41;
+        }

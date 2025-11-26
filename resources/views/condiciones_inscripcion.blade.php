@@ -24,7 +24,7 @@
 
     <nav class="nav_bar">
 
-    <a href="http://127.0.0.1:8000/index">Inicio</a>
+            <a href="http://127.0.0.1:8000/index">Inicio</a>
 
             <a href="http://127.0.0.1:8000/ubicacion"> Ubicacion</a>
 
@@ -42,34 +42,12 @@
 
 
     </nav>
-<br>
-    <main class="main"> 
-<br>
-        <h2> PAPELERÍA PARA INSCRIPCIÓN DE NUEVO INGRESO <br>  1° GRADO <br> COPIAS </h2>
-        
-        <p>
-            ☑ ACTA DE NACIMIENTO <br>
-            ☑ CONSTANCIA DE PREESCOLAR <br>
-            ☑ CARTILLA DE VACUNACIÓN <br>
-            ☑ INE (PADRE O MADRE) <br>
-            ☑ COMPROBANTE DE DOMICILIO <br>
-            ☑ DOS NÚMEROS DE TELÉFONO <br>
-        </p>
-  
-        <hr>
-
-        <h2> PAPELERÍA PARA INSCRIPCIÓN DE INGRESO <br>  2° a 6° GRADO <br> COPIAS </h2>
-
-        <p>
-            ☑ ACTA DE NACIMIENTO <br>
-            ☑ CURP <br>
-            ☑ CALIFICACION DEL CICLO ANTERIOR <br>
-            ☑ INE (PADRE O MADRE) <br>
-            ☑ COMPROBANTE DE DOMICILIO <br>
-            ☑ DOS NÚMEROS DE TELÉFONO <br>
-        </p>
         <br>
-</main>
+     <main class="main">
+
+        {!! $contenidocondicionesinscripcion !!}
+                
+    </main>
 
 <footer class="footer">
     

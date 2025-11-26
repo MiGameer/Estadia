@@ -1,51 +1,23 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Reglamento Escolar  </title>
-    <link rel="stylesheet" href="<?php echo asset('assets/css/BOSS.css'); ?>">
+<?php
 
-</head>
-<body>
-    
-    <header class="header">
+namespace App\Http\Controllers;
 
-        <img src="/assets/SEP.png" class="logosep">
-        <h1> Esc. Primaria Prof. Rubén Alanís González T.V </h1>
-        <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
-        <map name="logo"> 
-        <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/login">
-        </map>
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
-    </header>
+class ReglamentoedController extends Controller
+{
+     // funcion para mostrar el formulario de edición del reglamentoed
+   public function mostrarPaginaReglamentoEd ()
+   {   
+        //comprobar si mi archivo existe
+        if(Storage::disk('local')->exists("contented/reglamentoed.html")) {
 
-<br>
-
-<nav class="nav_bar">
-<a href="http://127.0.0.1:8000/index">Inicio</a>
-
-<a href="http://127.0.0.1:8000/ubicacion"> Ubicacion</a>
-
-<a href="http://127.0.0.1:8000/calendario"> Calendario</a>
-
-<a href="http://127.0.0.1:8000/reglamento"> Reglamento Escolar</a>
-
-<a href="http://127.0.0.1:8000/condiciones_inscripcion"> Condiciones De Inscripcion</a>
-
-<a href="http://127.0.0.1:8000/semblanza"> Semblanza</a>
-
-<a href="http://127.0.0.1:8000/galeria_eventos"> Galeria De Eventos</a>  
-
-<a href="http://127.0.0.1:8000/anuncios"> Anucios</a>
-
-</nav>
-
-<br>
-
-<main class="main">
-
-    <br>
+            //recuperar el contenido de reglamentoed
+            $contenidoreglamento  = Storage::disk('local')->get("contented/reglamentoed.html");
+        }
+       else{
+        $contenidoreglamento  = ' <br>
     <h2> REGLAME INTERNO AL QUE SE COMPROMETE A CUMPLIR EL ALUMNO INSCRITO EN ESTA INSTITUCIÓN EDUCATIVA </h2>
 
     <p>
@@ -109,19 +81,38 @@
     
     <b>10.  </b>Si el alumno necesita retirarse antes de la hora de salida es necesario que <b><u>EL PADRE DE FAMILIA O TUTOR SE PRESENTE EN LA ESCUELA CON UNA IDENTIFICACIÓN A SOLICITAR EL PERMISO PERSONALMENTE.</u></b>
 
-    </p>
-    <br>
-</main>
-<footer class="footer">
-    
-    <h3> CONTACTOS </h3>
-    <a href="https://www.facebook.com/ruben.alanisgonzalez.3" target="_blank"> <img src="/assets/facebook.png" alt="Facebook" class="fa"> Facebook Oficial</a> 
+    </p>';
+       }
 
-    <a href="tel:+8132280759 " target="_blank"> <img src="/assets/telefono.png" alt="Telefono" class="tel"> Telefono</a>
+       return view('reglamentoed',['contenidoreglamento'=> $contenidoreglamento]);
+   }
 
-    <a href="mailto:rubenalanisgzz@hotmail.com" target="_blank"> <img src="/assets/correo.png" alt="Correo" class="correo"> Correo Electronico</a>
-   
-</footer>
-    
-</body>
-</html>
+   //funcion para guardar el reglamento editable
+    public function guardarReglamentoed (Request $request)
+   { 
+
+        //validando los datos
+         $request->validate([
+            'mensajereglamento' => 'required|string'
+        ]);
+
+         //recuperar el mensaje
+        $mensajereglamento = $request->input('mensajereglamento');
+
+    try {
+
+        //guardar nuestro archivo de mensaje
+            Storage::disk('local')->put("contented/reglamentoed.html", $mensajereglamento);
+           
+        // redireccionamiento a la pagina de origen
+            return redirect()->back()->with("Resultado", ["estatus" => true, "mensaje" => 'Guardado Exitosamente.']);
+
+    } catch (\Exception $e) {
+
+        // redireccionamiento a la pagina de origen
+            return redirect()->back()->with("Resultado", ["estatus" => false, "mensaje" => 'No se guardo correctamente.' . $e->getMessage()]);
+
+    }
+  
+   }
+}

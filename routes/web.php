@@ -1,10 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CrearAdminController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CtrAnuncios;
+use App\Http\Controllers\AnunciosController;
 use App\Http\Controllers\IndexedController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\AnunciosedController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CondicionesInscripcionController;
+use App\Http\Controllers\CondicionesInscripcionedController;
+use App\Http\Controllers\ReglamentoController;
+use App\Http\Controllers\ReglamentoedController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,13 +19,8 @@ use App\Http\Controllers\IndexedController;
 
 /// Rutas públicas
 
-Route::get('/', function () {
-    return view('index');
-})->name('index');
-
-Route::get('/index', function () {
-    return view('index');
-})->name('index');
+Route::get('/', [InicioController::class,'mostrarPaginaInicio'])->name('index');
+Route::get('/index', [InicioController::class,'mostrarPaginaInicio'])->name('index');
 
 Route::get('/ubicacion', function () {
     return view('ubicacion');
@@ -30,13 +30,10 @@ Route::get('/calendario', function () {
     return view('calendario');
 });
 
-Route::get('/reglamento', function () {
-    return view('reglamento');
-});
+Route::get('/reglamento', [ReglamentoController::class,'mostrarPaginaReglamento'])->name('reglamento');
 
-Route::get('/condiciones_inscripcion', function () {
-    return view('condiciones_inscripcion');
-});
+Route::get('/condiciones_inscripcion', [CondicionesInscripcionController::class,'mostrarPaginaCondicionesinscripcion'])->name('condiciones_inscripcion');
+
 
 Route::get('/semblanza', function () {
     return view('semblanza');
@@ -46,79 +43,52 @@ Route::get('/galeria_eventos', function () {
     return view('galeria_eventos');
 });
 
-Route::get('/anuncios', function () {
-    return view('anuncios');
-});
+Route::get('/anuncios', [AnunciosController::class,'mostrarPaginaAnuncios'])->name('anuncios');
 
-// Autenticación
-Route::get('/login', [AuthController::class,'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class,'login']);
-Route::post('/logout', [AuthController::class,'logout'])->name('logout');
-
-
-//-------------------------------------------------------------------------------------------
-
-// Rutas privadas
-
-Route::get('/indexed',[IndexedController::class,'indexed'])->name('indexed');
-Route::get('/anuncios-ed',[CtrAnuncios::class,'mostrarPaginaAnuncios'])->name('anuncios-ed');
-
-//-------------------------------------------------------------------------------------------
-
-
-// Rutas protegidas para inicio de sesion
-Route::middleware(['auth'])->group(function(){
-    Route::get('/indexed', function() {
-        return view('indexed');
-    });
-    
-    
-   //ADMIN
-    // Mostrar el formulario de creación
-    Route::get('/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
-
-    // Guardar al Admin
-    Route::post('/crear_admin', [CrearAdminController::class, 'store'])->name('crear.admin.store');
-
-
-}); 
-
- 
-
-//-------------------------------------------------------------------------------------------
-
-//LOGIN
-// Mostrar el formulario de login
+//RUTA DEL LOGIN
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-
-// Manejar el login
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-
-// Cerrar sesión
+Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::middleware(['auth'])->group(
+    function(){
+        Route::get('/p/indexed', [IndexedController::class,'mostrarPaginaIndexed'])->name('p.indexed');
+    }
+);
+Route::middleware(['auth'])->group(
+    function(){
+        Route::post('/p/indexed', [IndexedController::class,'guardarindexed'])->name('guardar.indexed');
+    }
+);
+Route::middleware(['auth'])->group(
+    function(){
+        Route::get('/p/reglamentoed', [ReglamentoedController::class,'mostrarPaginaReglamentoEd'])->name('p.reglamentoed');
+        Route::post('/p/reglamentoed', [ReglamentoedController::class,'guardarReglamentoed'])->name('guardar.reglamentoed');
+    }  
+);
+Route::middleware(['auth'])->group(
+    function(){
+        Route::get('/p/anunciosed', [AnunciosedController::class,'mostrarPaginaAnunciosEd'])->name('p.anunciosed');
+        Route::post('/p/anunciosed', [AnunciosedController::class,'guardaranunciosed'])->name('guardar.anunciosed');  
+    }
+);
 
-// Rutas de administración
-Route::prefix('crear_admin')->middleware('auth:admin')->group(function () {
-    
-    // Nombres de rutas deben ser descriptivos y únicos
-    Route::get('/content', [IndexedController::class, 'showAdminContent'])->name('admin.content');
-    Route::post('/content/update', [IndexedController::class, 'updateContent'])->name('admin.content.update');
-    Route::post('/content/element/add', [IndexedController::class, 'addElement'])->name('admin.element.add');
 
-    // El parámetro debe llamarse igual que en el método del controlador
-    Route::delete('/content/element/delete/{admi_content}', [IndexedController::class, 'deleteElement'])->name('admin.element.delete');
+// //-- RUTAS QUE SON PARA EDICION --//
 
-    // Rutas de administración
-    Route::middleware(['auth:admin'])->prefix('admin')->group(function() {
-    Route::get('/content', [IndexedController::class, 'showAdminContent'])
-    ->name('admin_content');
-            
-    Route::post('/content/update', [IndexedController::class, 'updateContent'])
-    ->name('admin.content.update');
+//     //INDEX EDITABLE
+// Route::get('/p/indexed', [IndexedController::class,'mostrarPaginaIndexed'])->name('p.indexed');
+// Route::post('/p/indexed', [IndexedController::class,'guardarindexed'])->name('guardar.indexed');
 
-    });
+//     //REGLAMENTO EDITABLE
+// Route::get('/p/reglamentoed', [ReglamentoedController::class,'mostrarPaginaReglamentoEd'])->name('p.reglamentoed');
+// Route::post('/p/reglamentoed', [ReglamentoedController::class,'guardarReglamentoed'])->name('guardar.reglamentoed');
 
-});
+//     //CONDICION DE INSCRIPCION EDITABLE
+// Route::get('/p/condiciones_inscripcioned', [CondicionesInscripcionedController::class,'mostrarPaginaCondicionesinscripcioned'])->name('p.condiciones_inscripcioned');
+// Route::post('/p/condiciones_inscripcioned', [CondicionesInscripcionedController::class,'guardarCondicionesinscripcioned'])->name('guardar.condicionesinscripcioned');
 
+//     //ANUNCIOS EDITABLE
+// Route::get('/p/anunciosed', [AnunciosedController::class,'mostrarPaginaAnunciosEd'])->name('p.anunciosed');
+// Route::post('/p/anunciosed', [AnunciosedController::class,'guardaranunciosed'])->name('guardar.anunciosed');
 
