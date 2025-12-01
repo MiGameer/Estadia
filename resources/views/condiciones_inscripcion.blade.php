@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Condiciones De Inscripcion </title>
     <link rel="stylesheet" href="<?php echo asset('assets/css/BOSS.css'); ?>">
-    <link rel="stylesheet" href="<?php echo asset('assets/css/diseño_condicion_inscripcion.css'); ?>">
 </head>
 
 <body>
@@ -44,21 +43,22 @@
     </nav>
         <br>
      <main class="main">
+        <br>
 
         {!! $contenidocondicionesinscripcion !!}
                 
     </main>
 
-<footer class="footer">
+    <footer class="footer">
     
-    <h3> CONTACTOS </h3>
-    <a href="https://www.facebook.com/ruben.alanisgonzalez.3" target="_blank"> <img src="/assets/facebook.png" alt="Facebook" class="fa"> Facebook Oficial</a> 
+            <h3> CONTACTOS </h3>
+            <a href="https://www.facebook.com/ruben.alanisgonzalez.3" target="_blank"> <img src="/assets/facebook.png" alt="Facebook" class="fa"> Facebook Oficial</a> 
 
-    <a href="tel:+8132280759 " target="_blank"> <img src="/assets/telefono.png" alt="Telefono" class="tel"> Telefono</a>
+            <a href="tel:+8132280038 " target="_blank"> <img src="/assets/telefono.png" alt="Telefono" class="tel"> Telefono</a>
 
-    <a href="mailto:rubenalanisgzz@hotmail.com" target="_blank"> <img src="/assets/correo.png" alt="Correo" class="correo"> Correo Electronico</a>
-   
-</footer>
+            <a href="mailto:rubenalanizgzz.tv@hotmail.com" target="_blank"> <img src="/assets/correo.png" alt="Correo" class="correo"> Correo Electronico</a>
+           
+    </footer>
 
     
 </body>

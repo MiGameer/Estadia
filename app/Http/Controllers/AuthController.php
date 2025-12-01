@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redirect;
 
 class AuthController extends Controller
 {
@@ -54,46 +55,19 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
   
+    public function logout(Request $request){
+
+        //cerrar sesion
+        Auth::logout();
+        
+        //invalidar la sesione generada
+        $request->session()->invalidate();
+
+        //restablecer los tokens generados para la sesion
+        $request->session()->regenerateToken();
+        
+        //redirigui hacia el login
+        return redirect('/index');
+    }
 }
-
-//     //funcion para la logica del inicio de sesion
-//       public function login(Request $request)
-//     {
-//         //validacion de los datos
-//         $validate=$request->validate([
-//             'email' => 'required|string',
-//             'password' => 'required|string',
-//         ]);
-//             Log::alert("Validaciones correctas: " . json_encode($validate));
-
-//         //recuperar las credenciales
-//         $sesion = [
-//             'email' =>$request->get('email'),
-//             'password' =>$request->get('password'),
-//         ];
-           
-//             Log::alert("Las credenciales son: " . json_encode($sesion));
-
-//             Log::info('Intento de login por el usuario: ' . Auth::attempt($sesion) ? 'exito': 'fallido' );
-        
-//         //revisar las credenciales
-//             if(Auth::attempt($sesion)){
-//                 // Log::alert("entra al if");
-//                 //generar una sesion
-//                 $request->session()->regenerate();
-//                 //redirigimos al usuraio a la ruta que queria acceder
-//                 return redirect()->intended('/p/indexed');
-//                 // Log::alert("pasa por aqui");
-//             }
-
-//         Log::alert("sale del if");
-
-//         //si las credenciales no corresponden
-//         return back()->withErrors([
-//             "email" => "El Email o La Contraseña No Son Correctos."
-//         ])->onlyInput('email');
-        
-//     }
-// }
-
   // Log::alert("Validaciones correctas: " . json_encode($));

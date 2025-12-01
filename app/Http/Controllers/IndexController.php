@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Storage;
 
-class InicioController extends Controller
+class IndexController extends Controller
 {
     public function mostrarPaginaInicio()
    {   

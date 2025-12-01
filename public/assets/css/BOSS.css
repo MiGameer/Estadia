@@ -28,7 +28,6 @@ body {
 
 }
 
-
 /* DISEÑO DEL TITULO PRINCIPAL */ 
 h1{
 
@@ -84,7 +83,7 @@ a {
     text-align: center;
     color: white;
     padding: 2.1mm;
-    font-size: 27px;
+    font-size: 26px;
 
 }
 
@@ -108,6 +107,33 @@ p{
     padding-left: 30px;
 
 }
+
+.anunciosmain ul {
+
+    list-style-type: none;
+    padding: 0;
+    background-color: bisque;
+
+}
+
+.anunciosmain li {
+
+    list-style-type: none;
+    padding: 0;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.anunciosmain ul li {
+           
+    margin: 15px 0;
+    padding: 15px;
+    border-left: 5px solid rgba(94, 5, 5, 0.615);
+    font-size: 1.1em;
+
+}
+
+
 
 /* DISEÑO DEL FOOTER */
 
@@ -209,6 +235,60 @@ p{
             box-shadow: 0 0px 0 #3e8e41;
             background: #3e8e41;
         }
+
+
+/* Diseño del boton de Cerrar Sesion*/
+
+.logout-button {
+            background: grey;
+            color: white;
+            border: none;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: bold;
+            box-shadow: 0 0px 0 grey;
+            min-width: 130px;
+        }
+
+.logout-button:hover {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 red;
+            background: red;
+        }
+
+.logout-button:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0 red;
+            background: red;
+        }
+
+.eliminaranuncios ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+.eliminaranuncios ul li {
+            background-color: #fff;
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 5px solid red;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+.eliminaranuncios ul li button {
+            background-color: #ff4444;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+}
 
 @media screen and (max-width: 480px) {
 
@@ -313,5 +393,19 @@ p{
         width: 90%;
         
     }
+
+     h2 {
+            
+         font-size: 24px;
+            
+        }
+        
+        p {
+        
+            text-align: left;
+            font-size: 16px;
+            padding-left: 35%;
+
+         }
                     
 }

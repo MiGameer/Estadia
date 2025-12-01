@@ -11,43 +11,65 @@ class AnunciosedController extends Controller
     public function mostrarPaginaAnunciosEd()
     {
          //comprobar si mi archivo existe
-        if(Storage::disk('local')->exists("contented/anunciosed.html")) {
+        if(Storage::disk('local')->exists("contented/anunciosed.json")) {
 
             //recuperar el contenido de anunciosed
-            $contenidoanuncios = Storage::disk('local')->get("contented/anunciosed.html");
+            $lista_anuncios = Storage::disk('local')->get("contented/anunciosed.json");
         }
-     
-       return view('anunciosed',['contenidoanuncios' => $contenidoanuncios]);
+
+        //obtener los datos guardados del json
+        $lista_anuncios = [];
+        $Ruta = "contented/anunciosed.json";
+        if(Storage::disk('local')->exists($Ruta)) {
+            $lista_anuncios = json_decode(Storage::disk('local')->get($Ruta), true);
+            
+        } 
+        
+       return view('anunciosed',['lista_anuncios'=> $lista_anuncios]);
    }
 
-   //funcion para guardar el anuncios editable
-    public function guardaranunciosed (Request $request)
-   { 
+   //funcion para agregar elementos
+    public function agregarAnuncios (Request $request){
 
-        //validando los datos
-         $request->validate([
-            'mensajeanuncios' => 'required|string'
-        ]);
+        //validar los campos del formulario
+        $request->validate([
+            'anuncio' => 'required|string'
+        ]);      
 
-         //recuperar el mensaje
-        $mensajeanuncios = $request->input('mensajeanuncios');
+        //obtener los datos guardados del json
+        $lista_anuncios = [];
+        $Ruta = "contented/anunciosed.json";
+        if(Storage::disk('local')->exists($Ruta)) {
+            $lista_anuncios = json_decode(Storage::disk('local')->get($Ruta), true);
 
-    try {
+        } 
 
-        //guardar nuestro archivo de mensaje
-            Storage::disk('local')->put("contented/anunciosed.html", $mensajeanuncios);
-           
-        // redireccionamiento a la pagina de origen
-            return redirect()->back()->with("Resultado", ["estatus" => true, "mensaje" => 'Guardado Exitosamente.']);
+        //agregar un nuevo elemento
+        $lista_anuncios[]=$request->input('anuncio');
+        Storage::disk('local')->put($Ruta, json_encode($lista_anuncios));
 
-    } catch (\Exception $e) {
-
-        // redireccionamiento a la pagina de origen
-            return redirect()->back()->with("Resultado", ["estatus" => false, "mensaje" => 'No se guardo correctamente.' . $e->getMessage()]);
+        return redirect()->back()->with('mensaje', 'Anuncio Guardado Correctamente. ');
 
     }
-  
-     
-   
-   }
+
+    public function eliminarAnuncios($indice){
+
+        //obtener los datos guardados del json
+        $lista_anuncios = [];
+        $Ruta = "contented/anunciosed.json";
+        if(Storage::disk('local')->exists($Ruta)) {
+            $lista_anuncios = json_decode(Storage::disk('local')->get($Ruta), true);
+           
+
+        } 
+        //Eliminar el elemento que esta por indice
+        if(isset($lista_anuncios[$indice])){
+            unset($lista_anuncios[$indice]);
+            $lista_anuncios = array_values($lista_anuncios);
+            Storage::disk('local')->put($Ruta,json_encode($lista_anuncios));
+        }
+
+        return redirect()->back()->with('mensaje', 'Anuncio Eliminado Correctamente. ');
+
+    }
 }

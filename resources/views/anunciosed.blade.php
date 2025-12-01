@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>  
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale = 1.0">
     <title> Esc. Primaria Profesor Ruben Alanis Gonzalez </title>
-    <link rel="stylesheet" href="<?php echo asset('assets/css/BOSS.css'); ?>">
+    <link rel="stylesheet" href="<?php echo asset('assets/css/BOSSED.css'); ?>">
     <script src="https://cdn.tiny.cloud/1/
-   i9ljbw9socj86yjgsgf6gn3o76wp3830xu0drn55s1ewb7cu/tinymce/6/tinymce.min.js" 
-   referrerpolicy="origin"></script>
-   <script>
+   i9ljbw9socj86yjgsgf6gn3o76wp3830xu0drn55s1ewb7cu/tinymce/6/tinymce.min.js"
+        referrerpolicy="origin"></script>
+    <script>
         // Inicializa TinyMCE para ambos textareas
         tinymce.init({
             selector: '.texto_enriquecido', // Selecciona todos los textareas con la clase texto_enriquecido
@@ -26,65 +27,63 @@
             });
         });
     </script>
-</head> 
+</head>
 
 </html>
-    <body>
 
-        <header class="header">
-            <h1> Esc. Primaria Prof. Rubén Alanís González T.V </h1>
-            <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
+<body>
 
-            <map name="logo"> 
-            <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/login">
-            </map>
+    <header class="header">
+        <img src="{{ asset('assets/PRAGG.png') }}" class="logo" alt="Logo de la escuela">
 
-        </header>
+        <div style="text-align: right;">
+            <form action="{{route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="logout-button"> Cerrar Sesion </button>
+            </form>
+        </div>
 
-        <br>
-       <nav class="nav_bar">
+    </header>
 
-        <a href="http://127.0.0.1:8000/p/indexed">Inicio</a>
-        <a href=""> Calendario</a>
-        <a href="http://127.0.0.1:8000/p/reglamentoed"> Reglamento Escolar</a>
-        <a href="http://127.0.0.1:8000/p/condiciones_inscripcioned"> Condiciones De Inscripcion</a>
-        <a href=""> Semblanza</a>
-        <a href=""> Galeria De Eventos</a>  
+    <br>
+    <nav class="nav_bar">
+
+        <a href="http://127.0.0.1:8000/p/indexed"> Inicio </a>
+        <a href="http://127.0.0.1:8000/p/calendarioed"> Calendario </a>
+        <a href="http://127.0.0.1:8000/p/reglamentoed"> Reglamento Escolar </a>
+        <a href="http://127.0.0.1:8000/p/condiciones_inscripcioned"> Condiciones De Inscripcion </a>
+        <a href="http://127.0.0.1:8000/p/semblanzaed"> Semblanza</a>
+        <a href=""> Galeria De Eventos </a>
         <a href="http://127.0.0.1:8000/p/anunciosed"> Anuncios</a>
-        <a href=""> Crear Administrador</a>
 
     </nav>
+    <br>
+    <div class="main">
+        <form action="{{ route('agregar.anunciosed') }}" method="POST">
+            @csrf
+            <br>
+            <textarea name="anuncio" id="anuncio" class="texto_enriquecido" placeholder="Escribe un nuevo elemento..."></textarea>
+            <br>
+            <button type="submit" class="botondeguardar">Agregar elemento</button>
+        </form>
         <br>
+    </div>
 
-            <div class="main">
-
-                @if (session('success'))
-                <div>
-                    <p style="color:green;"> {{session('success')}}</p>
-                </div>
-                @endif
-                
-                @if ($errors->any())
-                <div>
-                        @foreach($errors->all() as $error)
-                        <p style="color:red; font-family: Arial; font-size: 25px;"> Debe De Contener Texto Para Poder Guardar </p>
-                        @endforeach
-                </div>
-                @endif
-                
-
-                <form action="{{ route('guardar.anunciosed') }}" method="POST">
+    <div class="eliminaranuncios">
+        <ul>
+            @foreach($lista_anuncios as $indice => $anucio)
+            <li>
+                {!! $anucio !!}
+                <form action="{{ route('eliminar.anunciosed', $indice) }}" method="POST" style="display: inline;">
                     @csrf
-                    <textarea name="mensajeanuncios" id="mensajeanuncios" class="texto_enriquecido" style="width: 100%; min-height: 300px">
+                    @method('DELETE')
+                    <button type="submit" class="logout-button">Eliminar</button>
 
-                            {!! $contenidoanuncios !!}
-
-                    </textarea>
-                        <br>
-                        <br>
-                    <button type="submit" class="botondeguardar">Guardar Cambios</button>
                 </form>
-                <br>
-            </div>
-    </body>
-</html>       
+            </li>
+            @endforeach
+        </ul>
+    </div>
+</body>
+
+</html>

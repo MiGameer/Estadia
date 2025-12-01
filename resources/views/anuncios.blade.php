@@ -32,21 +32,25 @@
             <a href="http://127.0.0.1:8000/anuncios"> Anuncios</a>
 
         </nav>
+        <main class="anunciosmain">
+            <ul class="anunciosmain ul">
+            @foreach($lista_anuncios as $indice => $anucio)
+                <li  clas="anunciosmain ul">
+                 {!! $anucio !!}
+                </li>    
+                @endforeach
 
-        <main class="main">
-            
-            {!! $contenidoanuncios !!}
-        
+            </ul>
         </main>
 
-        <footer class="footer">
+     <footer class="footer">
     
             <h3> CONTACTOS </h3>
             <a href="https://www.facebook.com/ruben.alanisgonzalez.3" target="_blank"> <img src="/assets/facebook.png" alt="Facebook" class="fa"> Facebook Oficial</a> 
 
-            <a href="tel:+8132280759 " target="_blank"> <img src="/assets/telefono.png" alt="Telefono" class="tel"> Telefono</a>
+            <a href="tel:+8132280038 " target="_blank"> <img src="/assets/telefono.png" alt="Telefono" class="tel"> Telefono</a>
 
-            <a href="mailto:rubenalanisgzz@hotmail.com" target="_blank"> <img src="/assets/correo.png" alt="Correo" class="correo"> Correo Electronico</a>
+            <a href="mailto:rubenalanizgzz.tv@hotmail.com" target="_blank"> <img src="/assets/correo.png" alt="Correo" class="correo"> Correo Electronico</a>
            
         </footer>
 
