@@ -3,7 +3,7 @@
 <head>  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale = 1.0">
-    <title> Esc. Primaria Profesor Ruben Alanis Gonzalez </title>
+    <title> Anucios </title>
     <link rel="stylesheet" href="<?php echo asset('assets/css/BOSS.css'); ?>">
 
 </head></html>
@@ -11,12 +11,7 @@
 
         <header class="header">
             <h1> Esc. Primaria Prof. Rubén Alanís González T.V </h1>
-            <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
-
-            <map name="logo"> 
-            <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/login">
-            </map>
-
+            <img src="/assets/PRAGG.png" class="logo">
         </header>
 
 <br>

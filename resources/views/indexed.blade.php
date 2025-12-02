@@ -33,7 +33,10 @@
 <body>
 
     <header class="header">
-        <img src="{{ asset('assets/PRAGG.png') }}" class="logo" alt="Logo de la escuela">
+        <img src="{{ asset('assets/PRAGG.png') }}" class="logo" alt="Logo de la escuela" usemap="#logo">
+        <map name="logo"> 
+        <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/p/cambiarpassword" alt="Cambiar Contraseña">
+        </map>
 
         <div style="text-align: right;">
             <form action="{{route('logout') }}" method="POST">

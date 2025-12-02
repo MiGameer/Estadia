@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale = 1.0">
-    <title> Esc. Primaria Profesor Ruben Alanis Gonzalez </title>
+    <title> Anucios </title>
     <link rel="stylesheet" href="<?php echo asset('assets/css/BOSSED.css'); ?>">
     <script src="https://cdn.tiny.cloud/1/
    i9ljbw9socj86yjgsgf6gn3o76wp3830xu0drn55s1ewb7cu/tinymce/6/tinymce.min.js"

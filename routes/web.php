@@ -63,7 +63,7 @@ Route::middleware(['auth'])->group(
 Route::middleware(['auth'])->group(
     function () {
         Route::get('/p/calendarioed', [CalendarioedController::class, 'mostrarPaginaCalendarioed'])->name('p.calendarioed');
-        Route::post('/p/calendarioed', [CalendarioedController::class, 'guardarcalendarioed'])->name('guardar.calendarioed');
+        Route::put('/p/calendarioed', [CalendarioedController::class, 'guardarCalendarioEd'])->name('guardar.imagenCalendarioed');
     }
 );
 
@@ -98,9 +98,9 @@ Route::middleware(['auth'])->group(
 Route::middleware(['auth'])->group(
     function () {
 
-        Route::get('/p/calendarioed', [CalendarioedController::class, 'mostrarPaginaCalendarioEd'])->name('p.calendario');
-        Route::put('/p/calendarioed', [CalendarioedController::class, 'guardarCalendarioEd'])->name('guardar.imagen');
-    }
+        Route::get('/p/cambiarpassword', [AuthController::class, 'mostrarPaginaCambioContraseña'])->name('p.cambiopassword');
+        Route::post('/p/cambiarpassword', [AuthController::class, 'cambiarpassword'])->name('update.password');
+    }   
 );
 
 Route::middleware(['auth'])->group(
@@ -108,9 +108,9 @@ Route::middleware(['auth'])->group(
 
         //ADMIN
         // Mostrar el formulario de creación
-        Route::get('/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
+        Route::get('/p/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
         // Guardar al Admin
-        Route::post('/crear_admin', [CrearAdminController::class, 'save'])->name('crear.admin.save');
+        Route::post('/p/crear_admin', [CrearAdminController::class, 'save'])->name('crear.admin.save');
         // Vista de admin
     }
 );
