@@ -66,7 +66,7 @@ class AuthController extends Controller
         $user = $request->user();
 
         // Verificar que la contraseña actual coincida
-        if (Hash::check($request->input('contraseña_actual'), $user->password)) {
+        if (!Hash::check($request->input('contraseña_actual'), $user->password)) {
             return back()->withErrors(['contraseña_actual' => 'La contraseña actual no es correcta.']);
         }
 

@@ -5,29 +5,6 @@ body {
   
  }
  
-/* DISEÑO DEL ENCABEZADO  */ 
-.header{
-    
-    background-size: cover;
-    background-position: center;
-    text-align: left;
-    border-radius: 15px;
-    padding: 10px;
-
-}
-
-.logo{
-
-   width: 180px;
-    
-}
-
-.logosep{
-
-    width: 250px;
-
-}
-
 /* DISEÑO DE MI BARRA DE NAVEGACION */ 
 .nav_bar {
 
@@ -54,8 +31,8 @@ a {
     text-decoration: none;
     text-align: center;
     color: white;
-    padding: 2.1mm;
-    font-size: 26px;
+    padding: 2.9mm;
+    font-size: 24px;
 
 }
 
@@ -112,7 +89,6 @@ a {
     padding-right: 5PX;
     padding-top: 5PX; 
     
-
 }
 
 .down{
@@ -122,51 +98,6 @@ a {
     width: 50px;
 }
 
-.img{
-
-    width: 40%;
-    border-radius: 15px;
-
-}
-
-.img_g{
-
-    border-radius: 15px;
-    width: 19.70%;
-}
-
-.img_g1{
-
-    align-items: center;
-    border-radius: 15px;
-    width: 19%;
-
-}
-
-.img_g2{
-
-    border-radius: 15px;
-    width: 50%;
-}
-
-.img_g3{
-
-    border-radius: 15px;
-    width: 30%;
-}
-
-.img_galeria :hover{
-    
-    background-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(5px);
-    box-shadow:  5px 15px  rgba(94, 5, 5, 0.615);
-    border-radius: 15px;
-
-}
-
-.admin-btn logout-btn{
-    background-color: rgba(255, 255, 255, 0.3);
-}
 
 /* Diseño del boton de Guardado*/
 
@@ -253,6 +184,36 @@ a {
 }
 
 
+/* Diseño del boton de Guardado de imagenes*/
+.botondeguardarimg{
+    background: grey;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-weight: bold;
+    box-shadow: 0 8px 0 grey;
+    min-width: 250px;
+    width: 10%;
+    text-align: center;
+}
+
+.botondeguardarimg:hover {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #3e8e41;
+            background: #45a049;
+            text-align: center;
+        }
+
+.botondeguardarimg:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0 #3e8e41;
+            background: #3e8e41;
+            text-align: center;
+}
 
 /* Estilos con preview integrado */
 .form-container {
@@ -266,12 +227,12 @@ a {
 }
 
 .form-container:hover {
-    border-color: #3b82f6;
     background: #f0f4f8;
 }
 
 .form-group {
     margin-bottom: 2rem;
+    text-align: center;
 }
 
 .form-label {
@@ -294,7 +255,7 @@ a {
 }
 
 .form-control:hover {
-    border-color: #3b82f6;
+    
     background: rgba(255, 255, 255, 0.95);
 }
 
@@ -312,6 +273,197 @@ a {
     border: 2px solid #e2e8f0;
 }
 
+
+/*Estilos para el formulario de subida de imágenes*/
+
+.form-groupIMG {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center
+}
+
+label {
+
+    color: black;
+    font-size: 25px;
+    margin-bottom: 5px;
+    font-family: Arial;
+    text-align: center;
+
+}
+
+input[type="text"] {
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: green;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Estilo para el input de archivos */
+input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: green;
+    background-color: #f0f4ff;
+}
+
+input[type="file"]::file-selector-button {
+    background : gray;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    margin-right: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Estilos para los posts con imágenes */
+
+/* Línea divisoria */
+hr {
+    border: none;  
+}
+
+/* Títulos */
+h3 {
+    color: black;
+    font-size: 40px;
+    font-family: Arial;
+    text-align: center;
+    
+}
+
+h4 {
+    color: black;
+    font-size: 25px;
+    font-family: Arial;
+    text-align: left;
+}
+
+/* Posts */
+.post {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.post:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.post-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.post-images img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 3px solid rgb(93, 87, 87);
+    box-shadow: 0 3px 10px white;
+}
+
+.post-images img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+}
+
+/* Mensaje cuando no hay posts */
+p {
+    color: black;
+    font-style: arial;
+    text-align: center;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 10px;
+    font-size: 20px;
+
+}
+
+/* Estilos para la previsualización de imágenes */
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .preview-item {
+            position: relative;
+            display: inline-block
+        }
+
+        .preview-item img {
+            display: block;
+            width: 150px;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12)
+        }
+
+        .preview-item button {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border: 0;
+            padding: 4px 6px;
+            border-radius: 3px;
+            cursor: pointer
+        }
+
+
+/* Animaciones para las imágenes */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.post {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Estilos responsivos para pantallas pequeñas */
 @media screen and (max-width: 480px) {
 
     h1 {
@@ -430,4 +582,33 @@ a {
 
          }
                     
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    div {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .form-group {
+        padding: 20px;
+    }
+    
+    .post-images {
+        justify-content: center;
+    }
+    
+    .post-images img {
+        width: 150px;
+        height: 120px;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+    }
+    
+    h4 {
+        font-size: 1.3rem;
+    }
 }

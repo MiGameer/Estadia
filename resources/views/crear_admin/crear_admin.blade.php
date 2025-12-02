@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale = 1.0">
     <title> Crear Administrador </title>
     <link rel="stylesheet" href="{{ asset('assets/css/BOSS.css') }}">
-</head></html>
+</head>
+
+</html>
 
 <style>
-    
     /* BOSS.css - Estilos para el formulario de creación de administrador */
 
     /* Variables de colores */
@@ -229,7 +231,7 @@
 
     /* Botón */
     button[type="submit"] {
-        background: linear-gradient(rgb(94, 5, 5),rgba(94, 5, 5, 0.615));        
+        background: linear-gradient(rgb(94, 5, 5), rgba(94, 5, 5, 0.615));
         color: white;
         border: none;
         padding: 1rem 2rem;
@@ -262,7 +264,7 @@
 
     button[type="submit"]:hover {
         transform: translateY(-3px);
-        box-shadow: 0 6px 20px (rgb(94, 5, 5),rgba(94, 5, 5, 0.615));
+        box-shadow: 0 6px 20px (rgb(94, 5, 5), rgba(94, 5, 5, 0.615));
     }
 
     button[type="submit"]:active {
@@ -275,6 +277,7 @@
             opacity: 0;
             transform: translateY(-20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -282,9 +285,19 @@
     }
 
     @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        25% { transform: translateX(-5px); }
-        75% { transform: translateX(5px); }
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        25% {
+            transform: translateX(-5px);
+        }
+
+        75% {
+            transform: translateX(5px);
+        }
     }
 
     /* Responsive */
@@ -295,23 +308,23 @@
             gap: 1rem;
             padding: 1rem;
         }
-        
+
         .header h1 {
             font-size: 1.25rem;
         }
-        
+
         .logo {
             height: 60px;
         }
-        
+
         .txt {
             padding: 1.5rem;
         }
-        
+
         .txt h2 {
             font-size: 1.75rem;
         }
-        
+
         .contenedor {
             margin: 1rem auto;
         }
@@ -321,15 +334,15 @@
         .txt {
             padding: 1rem;
         }
-        
+
         .txt h2 {
             font-size: 1.5rem;
         }
-        
+
         .form-group input {
             padding: 0.625rem 0.875rem;
         }
-        
+
         button[type="submit"] {
             padding: 0.875rem 1.5rem;
             font-size: 1rem;
@@ -345,32 +358,33 @@
     .form-group input::placeholder {
         color: #95a5a6;
         opacity: 0.7;
-        }
+    }
 </style>
-    <body>
 
-        <main class="contenedor">
+<body>
+
+    <main class="contenedor">
         <div class="bienvenida" id="inicio">
-            
+
             <!--MENSAJE DE BIENVENIDA-->
             <section class="txt">
-            <h2>Crear Administrador</h2>
+                <h2>Crear Administrador</h2>
 
                 <!-- Mensajes de éxito y error -->
                 @if(session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
-                    </div>
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
                 @endif
 
                 @if($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
                 @endif
 
                 <!-- Formulario de creación de administrador -->
@@ -379,16 +393,16 @@
                     @csrf <!-- Directiva de Laravel que genera un token CSRF para protección contra ataques -->
 
                     <div class="form-group">
-                        <label for="nombre"> Nombre: </label> 
-                        <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" required> 
+                        <label for="nombre"> Nombre: </label>
+                        <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" required>
                         <!-- Se utiliza en los formularios HTML para crear campos de entrada de datos, como texto, contraseñas, checkboxes, radios, archivos, etc-->
                         <!-- Mantiene el valor anterior si hubo error -->
 
                         <!-- Bloque para mostrar error -->
                         @error('nombre') <!-- Si existe error para el campo 'nombre' -->
-                            <span class="error">{{ $message }}</span>  <!-- Muestra el mensaje de error -->
-                        @enderror  <!-- Fin del bloque error -->
-                        
+                        <span class="error">{{ $message }}</span> <!-- Muestra el mensaje de error -->
+                        @enderror <!-- Fin del bloque error -->
+
                     </div>
 
                     <div class="form-group">
@@ -396,9 +410,9 @@
                         <input type="text" id="cargo" name="cargo" value="{{ old('cargo') }}" required>
 
                         @error('cargo')
-                            <span class="error">{{ $message }}</span>
+                        <span class="error">{{ $message }}</span>
                         @enderror
-                    
+
                     </div>
 
                     <div class="form-group">
@@ -407,7 +421,7 @@
                         <input type="email" id="email" name="email" value="{{ old('email') }}" required>
 
                         @error('email')
-                            <span class="error">{{ $message }}</span>
+                        <span class="error">{{ $message }}</span>
                         @enderror
 
                     </div>
@@ -418,13 +432,13 @@
                         <input type="password" id="password" name="password" required>
 
                         @error('password')
-                            <span class="error">{{ $message }}</span>
+                        <span class="error">{{ $message }}</span>
                         @enderror
 
                     </div>
 
                     <div class="form-group">
-            
+
                         <label for="password_confirmation">Confirmar Contraseña:</label>
                         <input type="password" id="password_confirmation" name="password_confirmation" required>
 
@@ -432,9 +446,10 @@
 
                     <button type="submit">Crear Admin</button>
                 </form>
-                            </section>
-         </div>
-</main>
+            </section>
+        </div>
+    </main>
 
-    </body>
-</html>                
+</body>
+
+</html>

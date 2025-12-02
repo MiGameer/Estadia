@@ -15,6 +15,8 @@ use App\Http\Controllers\CalendarioedController;
 use App\Http\Controllers\ReglamentoedController;
 use App\Http\Controllers\CondicionesInscripcionController;
 use App\Http\Controllers\CondicionesInscripcionedController;
+use App\Http\Controllers\GaleriaEventosController;
+use App\Http\Controllers\GaleriaEventosEDController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,6 +32,7 @@ Route::get('/index', [IndexController::class, 'mostrarPaginaInicio'])->name('ind
 Route::get('/ubicacion', function () {
     return view('ubicacion');
 });
+
 Route::get('/calendario', [CalendarioController::class, 'mostrarPaginaCalendario'])->name('calendario');
 
 Route::get('/reglamento', [ReglamentoController::class, 'mostrarPaginaReglamento'])->name('reglamento');
@@ -38,9 +41,8 @@ Route::get('/condiciones_inscripcion', [CondicionesInscripcionController::class,
 
 Route::get('/semblanza', [SemblanzaController::class, 'mostrarPaginaSemblanza'])->name('semblanza');
 
-Route::get('/galeria_eventos', function () {
-    return view('galeria_eventos');
-});
+Route::get('/galeria_eventos', [GaleriaEventosController::class, 'mostrarPaginaGaleriaEventos'])->name('galeria_eventos');
+
 Route::get('/anuncios', [AnunciosController::class, 'mostrarPaginaAnuncios'])->name('anuncios');
 
 
@@ -87,6 +89,16 @@ Route::middleware(['auth'])->group(
         Route::post('/p/reglamentoed', [ReglamentoedController::class, 'guardarReglamentoed'])->name('guardar.reglamentoed');
     }
 );
+
+Route::middleware(['auth'])->group(
+    function () {
+
+        Route::get('/p/galeria_eventosed', [GaleriaEventosEDController::class, 'mostrarPaginaGaleriaEventosEd'])->name('p.galeria_eventosed');
+        Route::post('/p/galeria_eventosed', [GaleriaEventosEDController::class, 'guardarGaleriaEventosEd'])->name('guardar.galeriaEventosEd');
+        Route::delete('/p/galeria_eventosed/{id}', [GaleriaEventosEDController::class, 'eliminarGaleriaEventosEd'])->name('eliminar.galeria_eventosed');
+    }   
+);
+
 Route::middleware(['auth'])->group(
     function () {
         Route::get('/p/anunciosed', [AnunciosedController::class, 'mostrarPaginaAnunciosEd'])->name('p.anunciosed');
@@ -103,14 +115,15 @@ Route::middleware(['auth'])->group(
     }   
 );
 
-Route::middleware(['auth'])->group(
-    function () {
 
-        //ADMIN
-        // Mostrar el formulario de creación
-        Route::get('/p/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
-        // Guardar al Admin
-        Route::post('/p/crear_admin', [CrearAdminController::class, 'save'])->name('crear.admin.save');
-        // Vista de admin
-    }
-);
+// Route::middleware(['auth'])->group(
+//     function () {
+
+//         //ADMIN
+//         // Mostrar el formulario de creación
+//         Route::get('/p/crear_admin', [CrearAdminController::class, 'create'])->name('crear.admin');
+//         // Guardar al Admin
+//         Route::post('/p/crear_admin', [CrearAdminController::class, 'save'])->name('crear.admin.save');
+//         // Vista de admin
+//     }
+// );

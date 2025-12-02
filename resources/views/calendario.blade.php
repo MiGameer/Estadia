@@ -37,23 +37,26 @@
         <a href="http://127.0.0.1:8000/anuncios"> Anucios</a>
 
     </nav>
-    
+    <br>
+
     <main class="main">
+
         @php
-            $calendarFiles = glob(public_path('assets/calendario/*')) ?: [];
-            $calendarUrl = count($calendarFiles) ? asset('assets/calendario/' . basename($calendarFiles[0])) : null;
+        $calendarFiles = glob(public_path('assets/calendario/*')) ?: [];
+        $calendarUrl = count($calendarFiles) ? asset('assets/calendario/' . basename($calendarFiles[0])) : null;
         @endphp
 
         @if($calendarUrl)
-            <section style="text-align:center;">
-                <h2> Calendario Escolar </h2>
-                <img src="{{ $calendarUrl }}" alt="Calendario" style="max-width:50%; height:auto; border:1px solid #ccc;" />
-            </section>
+        <section style="text-align:center;">
+            <h2>Calendario Escolar</h2>
+        
+            <img src="{{ $calendarUrl }}" alt="Calendario" style="max-width:50%; height:auto; border:1px solid #ccc;"/>
+        </section>
         @else
-            <section style="text-align:center;">
-                <h2> Calendario< /h2>
-                <p> No hay un calendario subido aún. </p>
-            </section>
+        <section style="text-align:center;">
+            <h2>Calendario</h2>
+            <p>No hay un calendario subido aún.</p>
+        </section>
         @endif
 
     </main>

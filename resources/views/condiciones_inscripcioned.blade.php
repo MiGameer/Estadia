@@ -16,8 +16,8 @@
         tinymce.init({
             selector: '.texto_enriquecido', // Selecciona todos los textareas con la clase texto_enriquecido
             plugins: 'lists link image table code help textcolor',
-            toolbar: 'undo redo | styles | bold italic | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | code',
-            height: 600,
+            toolbar: 'undo redo | styles | bold italic | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent',
+            height: 550,
             menubar: false,
         });
 
@@ -32,17 +32,15 @@
 </head>
 
 <body>
-    <header class="header">
-        <img src="{{ asset('assets/PRAGG.png') }}" class="logo" alt="Logo de la escuela">
 
-        <div style="text-align: right;">
-            <form action="{{route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="logout-button"> Cerrar Sesion </button>
-            </form>
-        </div>
+    <div style="text-align: right;">
+        <form action="{{route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-button"> Cerrar Sesion </button>
+        </form>
+    </div>
 
-    </header>
+
     <br>
     <nav class="nav_bar">
 
@@ -51,19 +49,14 @@
         <a href="http://127.0.0.1:8000/p/reglamentoed"> Reglamento Escolar </a>
         <a href="http://127.0.0.1:8000/p/condiciones_inscripcioned"> Condiciones De Inscripcion </a>
         <a href="http://127.0.0.1:8000/p/semblanzaed"> Semblanza</a>
-        <a href=""> Galeria De Eventos </a>
+        <a href="http://127.0.0.1:8000/p/galeria_eventosed"> Galeria De Eventos </a>
         <a href="http://127.0.0.1:8000/p/anunciosed"> Anuncios</a>
-
+        <a href="http://127.0.0.1:8000/p/cambiarpassword"> Cambiar Contraseña </a>
+        
     </nav>
     <br>
     <div class="main">
-
-        @if (session('success'))
-        <div>
-            <p style="color:green;"> {{session('success')}}</p>
-        </div>
-        @endif
-
+        <br>
         @if ($errors->any())
         <div>
             @foreach($errors->all() as $error)
@@ -80,13 +73,11 @@
 
     </textarea>
             <br>
-            <br>
             <button type="submit" class="botondeguardar">Guardar Cambios</button>
+            <br>
+            <br>
         </form>
-
-        <br>
     </div>
-
 </body>
 
 </html>

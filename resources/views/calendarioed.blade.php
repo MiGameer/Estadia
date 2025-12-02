@@ -10,17 +10,12 @@
 </head>
 
 <body>
-
-    <header class="header">
-        <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
-        <div style="text-align: right;">
-            <form action="{{route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="logout-button"> Cerrar Sesion </button>
-            </form>
-        </div>
-    </header>
-
+    <div style="text-align: right;">
+        <form action="{{route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-button"> Cerrar Sesion </button>
+        </form>
+    </div>
     <br>
 
     <nav class="nav_bar">
@@ -30,9 +25,9 @@
         <a href="http://127.0.0.1:8000/p/reglamentoed"> Reglamento Escolar </a>
         <a href="http://127.0.0.1:8000/p/condiciones_inscripcioned"> Condiciones De Inscripcion </a>
         <a href="http://127.0.0.1:8000/p/semblanzaed"> Semblanza</a>
-        <a href=""> Galeria De Eventos </a>
+        <a href="http://127.0.0.1:8000/p/galeria_eventosed"> Galeria De Eventos </a>
         <a href="http://127.0.0.1:8000/p/anunciosed"> Anuncios</a>
-
+        <a href="http://127.0.0.1:8000/p/cambiarpassword"> Cambiar Contraseña </a>
 
     </nav>
 
@@ -53,6 +48,7 @@
             <button type="submit" class="botondeguardar"> Subir imagen </button>
         </form>
         <br>
+        
         <!-- Agregar el script al final del archivo -->
         <script>
             document.addEventListener('DOMContentLoaded', function() {
