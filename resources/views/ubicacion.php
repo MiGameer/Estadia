@@ -12,11 +12,8 @@
     <header class="header">
 
         <h1> Esc. Primaria Prof. Rubén Alanís González T.V </h1>
-        <img src="/assets/PRAGG.png" class="logo" usemap="#logo">
-            <map name="logo"> 
-            <area shape="rect" coords="18, 17, 270, 350" class="logo" href="http://127.0.0.1:8000/login">
-            </map>
-        
+        <img src="/assets/PRAGG.png" class="logo">
+    
     </header>
 
     <br>
@@ -45,8 +42,8 @@
 
         <main> 
     
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.7459047056836!2d-100.5977518!3d25.7789551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86629d9622dda2e7%3A0x13b6dac72f93c672!2sPrimaria%20Profr.%20Rub%C3%A9n%20Alan%C3%ADs%20Gonz%C3%A1lez!5e0!3m2!1ses!2smx!4v1731980102700!5m2!1ses!2smx" 
-            width="1500px" height="700px" style="border-color:black;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="ubi"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1763.6256353229319!2d-100.597687!3d25.779018!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86629d9622dda2e7%3A0x13b6dac72f93c672!2sPrimaria%20Profr.%20Rub%C3%A9n%20Alan%C3%ADs%20Gonz%C3%A1lez!5e1!3m2!1ses!2smx!4v1764630322278!5m2!1ses!2smx" 
+            width="1500px" height="700px" style="border-color:black;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="ubi"></>
 
         </main>
 

@@ -40,7 +40,7 @@
 
     <main class="main">
 
-        <form action="{{ route('guardar.imagen') }}" method="POST" enctype="multipart/form-data" class="mb-4">
+        <form action="{{ route('guardar.imagenCalendarioed') }}" method="POST" enctype="multipart/form-data" class="mb-4">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -49,12 +49,10 @@
                 @error('image')
                 <div class="text-danger">{{ $message }}</div>
                 @enderror
-                
             </div>
-            <button type="submit" class="botondeguardarimg"> Subir imagen </button>
+            <button type="submit" class="botondeguardar"> Subir imagen </button>
         </form>
         <br>
-        
         <!-- Agregar el script al final del archivo -->
         <script>
             document.addEventListener('DOMContentLoaded', function() {

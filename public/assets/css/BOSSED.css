@@ -7,7 +7,7 @@ body {
  
 /* DISEÑO DEL ENCABEZADO  */ 
 .header{
-    background-image: url('/assets/FONDO.jpeg');
+    
     background-size: cover;
     background-position: center;
     text-align: left;
@@ -296,42 +296,6 @@ a {
 .form-control:hover {
     border-color: #3b82f6;
     background: rgba(255, 255, 255, 0.95);
-}
-
-.botondeguardarimg {
-    width: 15%;
-    padding: 1rem 2rem;
-    background: #10b981;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.botondeguardarimg::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-    transition: left 0.5s;
-}
-
-.botondeguardarimg:hover::before {
-    left: 100%;
-}
-
-.botondeguardarimg:hover {
-    background: #059669;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
 }
 
 /* Preview de imagen */
